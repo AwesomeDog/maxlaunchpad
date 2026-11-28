@@ -1,4 +1,4 @@
-import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, createEvent, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useEffect } from 'react';
 
 import { DEFAULT_HIDE_ELEMENTS } from '../../../../shared/constants';
@@ -10,6 +10,9 @@ import { createDataTransfer } from './dragTestUtils';
 
 // The icon hook pulls in ESM-only avatar packages that Jest cannot transform
 jest.mock('../../../hooks/useIcon', () => ({ useIcon: () => null }));
+
+// Shortcut parsing is Windows-only, so pin the platform to Windows on any host
+jest.mock('../../../platform', () => ({ IS_WINDOWS: true, IS_MAC: false, IS_LINUX: false }));
 
 const settings: AppSettings = {
   activeProfilePath: '/path/to/profile.yaml',
@@ -271,5 +274,89 @@ describe('KeyButton drag & drop', () => {
       },
     ]);
     expect(source).not.toHaveClass('dragging');
+  });
+});
+
+describe('KeyButton shortcut drop', () => {
+  const parseShortcut = window.electronAPI.parseShortcut as unknown as jest.Mock;
+
+  const shortcutPath = 'C:\\Users\\tester\\Desktop\\微信.lnk';
+  const targetPath = 'C:\\Program Files\\Tencent\\WeChat\\Weixin.exe';
+  const workingDirectory = 'C:\\Program Files\\Tencent\\WeChat';
+
+  function dropShortcut(path: string) {
+    const { target } = renderKeyboard([], false);
+    const dataTransfer = createDataTransfer();
+    dataTransfer.files.push({ path });
+    fireDragEvent(target, 'drop', dataTransfer);
+  }
+
+  beforeEach(() => {
+    parseShortcut.mockReset();
+  });
+
+  it('names the key after the shortcut, not after the executable it points at', async () => {
+    parseShortcut.mockResolvedValue({
+      filePath: targetPath,
+      workingDirectory,
+      description: shortcutPath,
+    });
+
+    dropShortcut(shortcutPath);
+
+    expect(parseShortcut).toHaveBeenCalledWith(shortcutPath);
+    await waitFor(() =>
+      expect(storedKeys()).toEqual([
+        {
+          tabId: '1',
+          id: 'W',
+          label: '微信',
+          filePath: targetPath,
+          workingDirectory,
+          description: shortcutPath,
+        },
+      ]),
+    );
+  });
+
+  it('keeps the shortcut name when the shortcut cannot be parsed', async () => {
+    parseShortcut.mockResolvedValue(null);
+
+    dropShortcut(shortcutPath);
+
+    await waitFor(() =>
+      expect(storedKeys()).toEqual([
+        {
+          tabId: '1',
+          id: 'W',
+          label: '微信',
+          filePath: shortcutPath,
+          description: shortcutPath,
+        },
+      ]),
+    );
+  });
+
+  it('keeps the arguments stored in the shortcut', async () => {
+    parseShortcut.mockResolvedValue({
+      filePath: targetPath,
+      arguments: '--profile demo',
+      description: shortcutPath,
+    });
+
+    dropShortcut(shortcutPath);
+
+    await waitFor(() =>
+      expect(storedKeys()).toEqual([
+        {
+          tabId: '1',
+          id: 'W',
+          label: '微信',
+          filePath: targetPath,
+          arguments: '--profile demo',
+          description: shortcutPath,
+        },
+      ]),
+    );
   });
 });
