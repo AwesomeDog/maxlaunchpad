@@ -141,7 +141,9 @@ export function KeyButton({
         const newKeyConfig: KeyConfig = {
           tabId,
           id: keyId,
-          label: getBasename(shortcutInfo.filePath),
+          // Use the shortcut's own name, which is what the user sees on the desktop.
+          // The target executable name is often unhelpful ("Weixin" for 微信).
+          label: getBasename(droppedPath),
           filePath: shortcutInfo.filePath,
           arguments: shortcutInfo.arguments,
           workingDirectory: shortcutInfo.workingDirectory,
