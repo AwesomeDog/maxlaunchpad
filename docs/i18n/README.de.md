@@ -132,7 +132,7 @@ Jedes Kürzel unterstützt außerdem die Felder `arguments`, `workingDirectory`,
 
 ## Dokumentation und Entwicklung
 
-- [Online-Handbuch](https://awesomedog.github.io/maxlaunchpad/)
+- [Online-Handbuch](https://awesomedog.github.io/maxlaunchpad/guide/)
 - [FAQ](../faq/index.md)
 - [Benutzerhandbuch](../guide/index.md)
 - [Technische Architektur](../tech/technical-architecture.md)

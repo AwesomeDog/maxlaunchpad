@@ -79,7 +79,7 @@ Download the installer from [Releases](https://github.com/AwesomeDog/maxlaunchpa
 - **Switch contexts instantly** — `work.yaml`, `gaming.yaml`, `dev.yaml`
 - **Portable configs** — YAML files you can sync, backup, or share
 - **New/Open/Save As** — Full profile file management
-- **Human-readable YAML** — Edit configs by hand if you prefer, see [examples](./examples/)
+- **Human-readable YAML** — Edit configs by hand if you prefer, see [examples](../examples/)
 
 **Massive Capacity — 310 Shortcuts, Neatly Organized**
 

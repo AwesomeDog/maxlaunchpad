@@ -132,7 +132,7 @@ keys:
 
 ## ドキュメントと開発
 
-- [オンラインマニュアル](https://awesomedog.github.io/maxlaunchpad/)
+- [オンラインマニュアル](https://awesomedog.github.io/maxlaunchpad/guide/)
 - [FAQ](../faq/index.md)
 - [ユーザーガイド](../guide/index.md)
 - [技術アーキテクチャ](../tech/technical-architecture.md)

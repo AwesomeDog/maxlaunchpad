@@ -132,7 +132,7 @@ Cada acceso directo admite también los campos `arguments`, `workingDirectory`, 
 
 ## Documentación y desarrollo
 
-- [Manual en línea](https://awesomedog.github.io/maxlaunchpad/)
+- [Manual en línea](https://awesomedog.github.io/maxlaunchpad/guide/)
 - [Preguntas frecuentes](../faq/index.md)
 - [Guía del usuario](../guide/index.md)
 - [Arquitectura técnica](../tech/technical-architecture.md)

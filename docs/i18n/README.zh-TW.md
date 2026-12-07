@@ -132,7 +132,7 @@ keys:
 
 ## 文件與開發
 
-- [線上文件](https://awesomedog.github.io/maxlaunchpad/)
+- [線上文件](https://awesomedog.github.io/maxlaunchpad/guide/)
 - [FAQ](../faq/index.md)
 - [使用者指南](../guide/index.md)
 - [技術架構](../tech/technical-architecture.md)

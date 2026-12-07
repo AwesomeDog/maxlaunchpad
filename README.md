@@ -12,13 +12,13 @@ No typing, no searching, no fuzzy-match roulette.
 [![Downloads](https://img.shields.io/github/downloads/AwesomeDog/maxlaunchpad/total)](https://github.com/AwesomeDog/maxlaunchpad/releases)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](#install-maxlaunchpad-on-windows-macos-and-linux)
 [![License](https://img.shields.io/github/license/AwesomeDog/maxlaunchpad)](./LICENSE)
-[![Docs](https://img.shields.io/badge/docs-online-brightgreen)](https://awesomedog.github.io/maxlaunchpad/)
+[![Docs](https://img.shields.io/badge/docs-online-brightgreen)](https://awesomedog.github.io/maxlaunchpad/guide/)
 [![Stars](https://img.shields.io/github/stars/AwesomeDog/maxlaunchpad?style=social)](https://github.com/AwesomeDog/maxlaunchpad/stargazers)
 
 **Languages:** **English** · [简体中文](docs/i18n/README.zh-CN.md) · [繁體中文](docs/i18n/README.zh-TW.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [日本語](docs/i18n/README.ja.md) · [Русский](docs/i18n/README.ru.md) · [Español](docs/i18n/README.es.md) · [한국어](docs/i18n/README.ko.md)
 
 [Download](https://github.com/AwesomeDog/maxlaunchpad/releases) ·
-[Documentation](https://awesomedog.github.io/maxlaunchpad/) ·
+[Documentation](https://awesomedog.github.io/maxlaunchpad/guide/) ·
 [Features](#features) ·
 [FAQ](#faq) ·
 [Contributing](#development-guide-for-contributors)
@@ -323,8 +323,8 @@ each save whenever the profile content has changed.
 
 Full manual — installation, usage, every setting, troubleshooting and FAQ:
 
-- 📖 **Online manual:** <https://awesomedog.github.io/maxlaunchpad/>
-- 📁 **In-repo entry point:** [`./docs/index.md`](./docs/index.md)
+- 📖 **Online manual:** <https://awesomedog.github.io/maxlaunchpad/guide/>
+- 📁 **In-repo entry point:** [`./docs/guide/index.md`](./docs/guide/index.md)
 - 📐 **[Product Specification](./docs/product/product-specification.md)** — feature specs, YAML schema, UI/UX behaviour
 - 🏗 **[Technical Architecture](./docs/tech/technical-architecture.md)** — implementation details, state management, code patterns
 

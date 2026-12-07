@@ -132,7 +132,7 @@ keys:
 
 ## 文档与开发
 
-- [在线文档](https://awesomedog.github.io/maxlaunchpad/)
+- [在线文档](https://awesomedog.github.io/maxlaunchpad/guide/)
 - [FAQ](../faq/index.md)
 - [用户指南](../guide/index.md)
 - [技术架构](../tech/technical-architecture.md)

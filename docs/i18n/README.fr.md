@@ -132,7 +132,7 @@ Chaque raccourci accepte également les champs `arguments`, `workingDirectory`, 
 
 ## Documentation et développement
 
-- [Manuel en ligne](https://awesomedog.github.io/maxlaunchpad/)
+- [Manuel en ligne](https://awesomedog.github.io/maxlaunchpad/guide/)
 - [FAQ](../faq/index.md)
 - [Guide utilisateur](../guide/index.md)
 - [Architecture technique](../tech/technical-architecture.md)
