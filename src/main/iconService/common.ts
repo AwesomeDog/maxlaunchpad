@@ -11,6 +11,14 @@ export function isImageFile(filePath: string): boolean {
   return IMAGE_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
+export function isDirectory(targetPath: string): boolean {
+  try {
+    return fs.statSync(targetPath).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
 export const CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days
 export const CLEANUP_DELAY = 10 * 60 * 1000; // 10 minutes after startup
 

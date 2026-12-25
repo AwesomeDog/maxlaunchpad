@@ -1,9 +1,9 @@
 import { app, NativeImage, nativeImage } from 'electron';
-import fs from 'fs';
 
 import type { KeyConfig } from '../../shared/types';
 import { isUwpAppId, parseAppUserModelId } from '../../shared/utils';
 import { escapePS, runPowerShell } from '../utils/powershell';
+import { isDirectory } from './common';
 
 export async function extractIcon(keyConfig: KeyConfig): Promise<NativeImage | null> {
   const strategies = getExtractionStrategies(keyConfig);
@@ -53,14 +53,6 @@ function identifyIconSource(keyConfig: KeyConfig): IconSource {
   }
 
   return { type: 'generic-file', path: targetPath };
-}
-
-function isDirectory(targetPath: string): boolean {
-  try {
-    return fs.statSync(targetPath).isDirectory();
-  } catch {
-    return false;
-  }
 }
 
 function getExtractionStrategies(keyConfig: KeyConfig): Array<() => Promise<NativeImage | null>> {
