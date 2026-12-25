@@ -1,4 +1,5 @@
 import { app, NativeImage, nativeImage } from 'electron';
+import fs from 'fs';
 
 import type { KeyConfig } from '../../shared/types';
 import { isUwpAppId, parseAppUserModelId } from '../../shared/utils';
@@ -54,6 +55,14 @@ function identifyIconSource(keyConfig: KeyConfig): IconSource {
   return { type: 'generic-file', path: targetPath };
 }
 
+function isDirectory(targetPath: string): boolean {
+  try {
+    return fs.statSync(targetPath).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
 function getExtractionStrategies(keyConfig: KeyConfig): Array<() => Promise<NativeImage | null>> {
   const source = identifyIconSource(keyConfig);
 
@@ -92,7 +101,9 @@ function getExtractionStrategies(keyConfig: KeyConfig): Array<() => Promise<Nati
       ];
 
     case 'generic-file':
-      return [() => extractJumboIcon(source.path), () => getSystemIcon(source.path, 'normal')];
+      return isDirectory(source.path)
+        ? [() => extractFolderIcon()]
+        : [() => extractJumboIcon(source.path), () => getSystemIcon(source.path, 'normal')];
 
     case 'none':
       return [];
@@ -306,6 +317,61 @@ async function extractJumboIcon(filePath: string | null): Promise<NativeImage | 
   if (!filePath) return null;
   const script = `$filePath = '${escapePS(filePath)}'\n${PS_EXTRACT_JUMBO_ICON}`;
   return runPowerShellForIcon(script);
+}
+
+// app.getFileIcon returns a drive icon for directories on Windows, so ask the shell
+// for the standard folder icon using FILE_ATTRIBUTE_DIRECTORY instead of a real path.
+const PS_EXTRACT_FOLDER_ICON = `
+Add-Type -AssemblyName System.Drawing
+$sdPath = [System.Reflection.Assembly]::GetAssembly([System.Drawing.Bitmap]).Location
+
+Add-Type -TypeDefinition @"
+using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Runtime.InteropServices;
+
+public class FolderIcon {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct SHFILEINFO {
+        public IntPtr hIcon;
+        public int iIcon;
+        public uint dwAttributes;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string szDisplayName;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)] public string szTypeName;
+    }
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    static extern IntPtr SHGetFileInfo(string pszPath, uint dwFileAttributes, ref SHFILEINFO psfi, uint cbFileInfo, uint uFlags);
+
+    [DllImport("user32.dll")]
+    static extern bool DestroyIcon(IntPtr hIcon);
+
+    public static string Extract() {
+        SHFILEINFO fi = new SHFILEINFO();
+        IntPtr res = SHGetFileInfo("folder", 0x10, ref fi,
+            (uint)Marshal.SizeOf(typeof(SHFILEINFO)), 0x100 | 0x10);
+        if (res == IntPtr.Zero || fi.hIcon == IntPtr.Zero) return null;
+        try {
+            using (Icon icon = Icon.FromHandle(fi.hIcon))
+            using (Bitmap bmp = icon.ToBitmap())
+            using (MemoryStream ms = new MemoryStream()) {
+                bmp.Save(ms, ImageFormat.Png);
+                return Convert.ToBase64String(ms.ToArray());
+            }
+        } finally {
+            DestroyIcon(fi.hIcon);
+        }
+    }
+}
+"@ -ReferencedAssemblies $sdPath
+
+[FolderIcon]::Extract()
+`;
+
+function extractFolderIcon(): Promise<NativeImage | null> {
+  return runPowerShellForIcon(PS_EXTRACT_FOLDER_ICON);
 }
 
 async function extractUwpAppIcon(appUserModelId: string): Promise<NativeImage | null> {
