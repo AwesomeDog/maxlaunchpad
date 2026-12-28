@@ -85,6 +85,7 @@ const api = {
       arguments?: string;
       workingDirectory?: string;
       description?: string;
+      iconPath?: string;
     } | null>,
 
   // Installed apps list

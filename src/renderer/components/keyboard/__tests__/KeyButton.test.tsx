@@ -300,6 +300,7 @@ describe('KeyButton shortcut drop', () => {
       filePath: targetPath,
       workingDirectory,
       description: shortcutPath,
+      iconPath: '%windir%\\System32\\imageres.dll,-27',
     });
 
     dropShortcut(shortcutPath);
@@ -314,6 +315,7 @@ describe('KeyButton shortcut drop', () => {
           filePath: targetPath,
           workingDirectory,
           description: shortcutPath,
+          iconPath: '%windir%\\System32\\imageres.dll,-27',
         },
       ]),
     );

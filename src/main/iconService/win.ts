@@ -1,7 +1,7 @@
 import { app, NativeImage, nativeImage } from 'electron';
 
 import type { KeyConfig } from '../../shared/types';
-import { isUwpAppId, parseAppUserModelId } from '../../shared/utils';
+import { isUwpAppId, parseAppUserModelId, parseIconLocation } from '../../shared/utils';
 import { escapePS, runPowerShell } from '../utils/powershell';
 import { isDirectory } from './common';
 
@@ -17,6 +17,7 @@ export async function extractIcon(keyConfig: KeyConfig): Promise<NativeImage | n
 }
 
 type IconSource =
+  | { type: 'indexed-icon'; path: string; index: number }
   | { type: 'clsid-exe'; path: string }
   | { type: 'uwp-app'; appId: string; fallbackPath: string | null }
   | { type: 'shell-app'; appId: string; fallbackPath: string | null }
@@ -26,6 +27,15 @@ type IconSource =
   | { type: 'none' };
 
 function identifyIconSource(keyConfig: KeyConfig): IconSource {
+  const location = parseIconLocation(keyConfig.iconPath);
+  if (location) {
+    return {
+      type: 'indexed-icon',
+      path: resolveIconContainer(location.path),
+      index: location.index,
+    };
+  }
+
   const targetPath = keyConfig.iconPath || keyConfig.filePath;
   const appId = parseAppUserModelId(keyConfig.filePath) || parseAppUserModelId(keyConfig.arguments);
 
@@ -59,6 +69,12 @@ function getExtractionStrategies(keyConfig: KeyConfig): Array<() => Promise<Nati
   const source = identifyIconSource(keyConfig);
 
   switch (source.type) {
+    case 'indexed-icon':
+      return [
+        () => extractIndexedIcon(source.path, source.index),
+        () => getSystemIcon(source.path, 'large'),
+      ];
+
     case 'clsid-exe':
       return [
         () => extractJumboIcon(source.path),
@@ -115,6 +131,15 @@ const CLSID_FOLDERS: Record<string, string> = {
 
 function expandEnvVars(path: string): string {
   return path.replace(/%([^%]+)%/g, (_, name) => process.env[name] || `%${name}%`);
+}
+
+// Windows 1903+ keeps icon artwork in SystemResources\<name>.mun; the shell
+// resolves the matching System32\<name> path to it.
+function resolveIconContainer(iconPath: string): string {
+  const expanded = expandEnvVars(iconPath);
+  if (!expanded.toLowerCase().endsWith('.mun')) return expanded;
+  const name = expanded.slice(0, -4).split(/[/\\]/).pop();
+  return `${process.env.SystemRoot || 'C:\\Windows'}\\System32\\${name}`;
 }
 
 /**
@@ -308,6 +333,53 @@ public class JumboIcon {
 async function extractJumboIcon(filePath: string | null): Promise<NativeImage | null> {
   if (!filePath) return null;
   const script = `$filePath = '${escapePS(filePath)}'\n${PS_EXTRACT_JUMBO_ICON}`;
+  return runPowerShellForIcon(script);
+}
+
+// SHDefExtractIcon handles negative indexes (resource IDs) and resolves
+// System32 icon stubs to their SystemResources .mun counterparts.
+const PS_EXTRACT_INDEXED_ICON = `
+Add-Type -AssemblyName System.Drawing
+$sdPath = [System.Reflection.Assembly]::GetAssembly([System.Drawing.Bitmap]).Location
+
+Add-Type -TypeDefinition @"
+using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Runtime.InteropServices;
+
+public class IndexedIcon {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    static extern int SHDefExtractIconW(string pszIconFile, int iIndex, uint uFlags, out IntPtr phiconLarge, out IntPtr phiconSmall, uint nIconSize);
+
+    [DllImport("user32.dll")]
+    static extern bool DestroyIcon(IntPtr hIcon);
+
+    public static string Extract(string path, int index) {
+        IntPtr large = IntPtr.Zero;
+        IntPtr small = IntPtr.Zero;
+        if (SHDefExtractIconW(path, index, 0, out large, out small, 256) != 0 || large == IntPtr.Zero) return null;
+        try {
+            using (Icon icon = Icon.FromHandle(large))
+            using (Bitmap bmp = icon.ToBitmap())
+            using (MemoryStream ms = new MemoryStream()) {
+                bmp.Save(ms, ImageFormat.Png);
+                return Convert.ToBase64String(ms.ToArray());
+            }
+        } finally {
+            DestroyIcon(large);
+            if (small != IntPtr.Zero) DestroyIcon(small);
+        }
+    }
+}
+"@ -ReferencedAssemblies $sdPath
+
+[IndexedIcon]::Extract($filePath, $iconIndex)
+`;
+
+async function extractIndexedIcon(filePath: string, index: number): Promise<NativeImage | null> {
+  const script = `$filePath = '${escapePS(filePath)}'\n$iconIndex = ${index}\n${PS_EXTRACT_INDEXED_ICON}`;
   return runPowerShellForIcon(script);
 }
 

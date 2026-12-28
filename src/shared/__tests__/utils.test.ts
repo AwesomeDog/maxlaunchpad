@@ -1,5 +1,5 @@
 import type { KeyboardProfile, KeyConfig } from '../types';
-import { normalizeProfile } from '../utils';
+import { normalizeProfile, parseIconLocation } from '../utils';
 
 describe('normalizeProfile', () => {
   describe('tabs normalization', () => {
@@ -242,5 +242,27 @@ describe('normalizeProfile', () => {
 
       expect(result.keys).toEqual([]);
     });
+  });
+});
+
+describe('parseIconLocation', () => {
+  it('parses a Windows icon path and index', () => {
+    expect(parseIconLocation('C:\\Windows\\System32\\shell32.dll,14')).toEqual({
+      path: 'C:\\Windows\\System32\\shell32.dll',
+      index: 14,
+    });
+  });
+
+  it('treats a negative index as a resource ID', () => {
+    expect(parseIconLocation('%windir%\\system32\\imageres.dll,-114')).toEqual({
+      path: '%windir%\\system32\\imageres.dll',
+      index: -114,
+    });
+  });
+
+  it('returns null for plain paths and image files', () => {
+    expect(parseIconLocation('C:\\Windows\\System32\\imageres.dll')).toBeNull();
+    expect(parseIconLocation('/icons/app.png')).toBeNull();
+    expect(parseIconLocation(undefined)).toBeNull();
   });
 });

@@ -6,6 +6,16 @@ export function getCacheKey(keyConfig: KeyConfig): string {
   return `${filePath}|${args ?? ''}|${iconPath ?? ''}`;
 }
 
+/**
+ * Parse a Windows icon location ("path,index", negative index = resource ID).
+ */
+export function parseIconLocation(
+  iconPath: string | undefined | null,
+): { path: string; index: number } | null {
+  const match = iconPath?.match(/^(.*),(-?\d+)$/);
+  return match ? { path: match[1], index: Number(match[2]) } : null;
+}
+
 export function getBasename(filePath: string, ext?: string): string {
   const name = filePath.split(/[/\\]/).pop() || '';
   if (ext && name.endsWith(ext)) {

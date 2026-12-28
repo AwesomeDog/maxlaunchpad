@@ -210,6 +210,9 @@ export function registerIpcHandlers(): void {
         arguments: shortcutDetails.args || undefined,
         workingDirectory: shortcutDetails.cwd || undefined,
         description: filePath,
+        iconPath: shortcutDetails.icon
+          ? `${shortcutDetails.icon},${shortcutDetails.iconIndex}`
+          : undefined,
       };
     } catch (error) {
       log.error('Failed to parse shortcut', { scope: 'ipcHandlers', filePath, error });

@@ -148,6 +148,7 @@ export function KeyButton({
           arguments: shortcutInfo.arguments,
           workingDirectory: shortcutInfo.workingDirectory,
           description: shortcutInfo.description, // Original .lnk path
+          iconPath: shortcutInfo.iconPath,
         };
         dispatch({ type: 'UPDATE_KEY', key: newKeyConfig });
         return;
