@@ -98,7 +98,7 @@ export function EditKeyModal({ keyConfig }: EditKeyModalProps) {
     if (workingDirectory.trim()) updatedKey.workingDirectory = workingDirectory.trim();
     if (description.trim()) updatedKey.description = description.trim();
     if (IS_WINDOWS && runAsAdmin) updatedKey.runAsAdmin = true;
-    if (iconPath.trim()) updatedKey.iconPath = iconPath.trim();
+    if (iconPath.trim()) updatedKey.iconPath = iconPath.trim().replace(/^"(.*)"$/, '$1');
 
     dispatch({ type: 'UPDATE_KEY', key: updatedKey });
     dispatch({ type: 'CLOSE_MODAL' });
