@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { APP_NAME, DOCUMENTATION_URL } from '../../../shared/constants';
+import { APP_NAME, DOCUMENTATION_URL, GITHUB_URL } from '../../../shared/constants';
 import type { HideElements, KeyboardProfile } from '../../../shared/types';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { useCloseOnWindowHide } from '../../hooks/useCloseOnWindowHide';
@@ -227,6 +227,16 @@ export function TopBar(): ReactElement {
       id: '',
       label: '',
       filePath: DOCUMENTATION_URL,
+    });
+  };
+
+  const handleGitHub = () => {
+    closeMenu();
+    void window.electronAPI.launchProgram({
+      tabId: '',
+      id: '',
+      label: '',
+      filePath: GITHUB_URL,
     });
   };
 
@@ -462,6 +472,9 @@ export function TopBar(): ReactElement {
           <div className="dropdown-menu">
             <div className="dropdown-item" onClick={handleDocumentation}>
               {t('menu.documentation')}
+            </div>
+            <div className="dropdown-item" onClick={handleGitHub}>
+              GitHub
             </div>
             <div className="dropdown-item" onClick={handleAbout}>
               {t('menu.about')} {APP_NAME}
