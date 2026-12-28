@@ -94,7 +94,8 @@
       "runAsAdminWarning": "Nur aktivieren, wenn Sie die Konsequenzen kennen",
       "iconPath": "Symbolpfad",
       "iconPathPlaceholder": "Benutzerdefinierter Symbolpfad (Datei/URL)",
-      "browse": "Durchsuchen"
+      "browse": "Durchsuchen",
+      "pickSystemIcon": "Systemsymbol..."
     },
     "editTab": {
       "title": "Registerkarte bearbeiten",

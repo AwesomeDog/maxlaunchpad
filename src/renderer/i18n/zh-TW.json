@@ -94,7 +94,8 @@
       "runAsAdminWarning": "僅在了解後果時啟用",
       "iconPath": "圖示路徑",
       "iconPathPlaceholder": "自訂圖示路徑（檔案/URL）",
-      "browse": "瀏覽"
+      "browse": "瀏覽",
+      "pickSystemIcon": "系統圖示..."
     },
     "editTab": {
       "title": "編輯分頁",

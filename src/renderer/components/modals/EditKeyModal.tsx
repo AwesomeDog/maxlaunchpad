@@ -255,6 +255,17 @@ export function EditKeyModal({ keyConfig }: EditKeyModalProps) {
           <button type="button" onClick={() => iconInputRef.current?.click()}>
             {t('modals.editKey.browse')}
           </button>
+          {IS_WINDOWS && (
+            <button
+              type="button"
+              onClick={async () => {
+                const { iconPath: picked } = await window.electronAPI.pickSystemIcon(iconPath);
+                if (picked) setIconPath(picked);
+              }}
+            >
+              {t('modals.editKey.pickSystemIcon')}
+            </button>
+          )}
         </div>
       </div>
 

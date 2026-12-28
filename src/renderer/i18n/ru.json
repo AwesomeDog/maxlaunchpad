@@ -94,7 +94,8 @@
       "runAsAdminWarning": "Включайте только если понимаете последствия",
       "iconPath": "Путь к значку",
       "iconPathPlaceholder": "Путь к своему значку (файл/URL)",
-      "browse": "Обзор"
+      "browse": "Обзор",
+      "pickSystemIcon": "Системный значок..."
     },
     "editTab": {
       "title": "Изменить вкладку",

@@ -94,7 +94,8 @@
       "runAsAdminWarning": "仅在了解后果时启用",
       "iconPath": "图标路径",
       "iconPathPlaceholder": "自定义图标路径（文件/URL）",
-      "browse": "浏览"
+      "browse": "浏览",
+      "pickSystemIcon": "系统图标..."
     },
     "editTab": {
       "title": "编辑标签页",

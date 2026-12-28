@@ -31,6 +31,8 @@ const api = {
   // Icons
   getIcon: (keyConfig: KeyConfig) =>
     ipcRenderer.invoke(IPC_CHANNELS.ICON_GET, keyConfig) as Promise<{ dataUrl: string | null }>,
+  pickSystemIcon: (iconPath?: string) =>
+    ipcRenderer.invoke(IPC_CHANNELS.ICON_PICK, iconPath) as Promise<{ iconPath: string | null }>,
 
   // Window controls
   setDragDropMode: (enabled: boolean) =>

@@ -552,3 +552,35 @@ async function extractWin32AppIconByAppId(appUserModelId: string): Promise<Nativ
   }
   return getSystemIcon(targetPath, 'large');
 }
+
+// Windows shell icon picker (shell32.dll ordinal 62), returns "path,index" on OK.
+const PS_PICK_ICON = `
+Add-Type -TypeDefinition @"
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+
+public class IconPicker {
+    [DllImport("shell32.dll", EntryPoint = "#62", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    static extern int PickIconDlg(IntPtr hwnd, StringBuilder pszIconPath, uint cchIconPath, ref int piIconIndex);
+
+    public static string Pick(string path, int index) {
+        StringBuilder buffer = new StringBuilder(260);
+        buffer.Append(path);
+        if (PickIconDlg(IntPtr.Zero, buffer, (uint)buffer.Capacity, ref index) != 1) return null;
+        return buffer.ToString() + "," + index;
+    }
+}
+"@
+
+[IconPicker]::Pick($initialPath, $initialIndex)
+`;
+
+export async function pickSystemIcon(iconPath?: string): Promise<string | null> {
+  const location = parseIconLocation(iconPath);
+  const initialPath = expandEnvVars(
+    location?.path ?? `${process.env.SystemRoot || 'C:\\Windows'}\\System32\\imageres.dll`,
+  );
+  const script = `$initialPath = '${escapePS(initialPath)}'\n$initialIndex = ${location?.index ?? 0}\n${PS_PICK_ICON}`;
+  return runPowerShell(script, { timeout: 300000 });
+}

@@ -94,7 +94,8 @@
       "runAsAdminWarning": "À n'activer que si vous en comprenez les conséquences",
       "iconPath": "Chemin de l'icône",
       "iconPathPlaceholder": "Chemin d'icône personnalisé (fichier/URL)",
-      "browse": "Parcourir"
+      "browse": "Parcourir",
+      "pickSystemIcon": "Icône système..."
     },
     "editTab": {
       "title": "Modifier l'onglet",

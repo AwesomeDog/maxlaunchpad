@@ -12,6 +12,7 @@ export const IPC_CHANNELS = {
 
   // Icons
   ICON_GET: 'icon:get',
+  ICON_PICK: 'icon:pick',
 
   // Window
   WINDOW_SET_DRAG_DROP_MODE: 'window:setDragDropMode',

@@ -94,7 +94,8 @@
       "runAsAdminWarning": "결과를 이해하는 경우에만 사용하세요",
       "iconPath": "아이콘 경로",
       "iconPathPlaceholder": "사용자 지정 아이콘 경로 (파일/URL)",
-      "browse": "찾아보기"
+      "browse": "찾아보기",
+      "pickSystemIcon": "시스템 아이콘..."
     },
     "editTab": {
       "title": "탭 편집",

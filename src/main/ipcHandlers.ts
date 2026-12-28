@@ -16,6 +16,7 @@ import {
 } from './configStore';
 import { registerGlobalHotkey } from './hotkey';
 import { getIcon } from './iconService';
+import { pickSystemIcon } from './iconService/win';
 import { launchProgram } from './launcher';
 import log from './logger';
 import { APP_CONFIG_DIR } from './paths';
@@ -138,6 +139,16 @@ export function registerIpcHandlers(): void {
     } catch (error) {
       log.error('Failed to get icon', { scope: 'ipcHandlers', keyConfig, error });
       return { dataUrl: null };
+    }
+  });
+
+  ipcMain.handle(IPC_CHANNELS.ICON_PICK, async (_, iconPath?: string) => {
+    if (!IS_WINDOWS) return { iconPath: null };
+    try {
+      return { iconPath: await pickSystemIcon(iconPath) };
+    } catch (error) {
+      log.error('Failed to pick icon', { scope: 'ipcHandlers', iconPath, error });
+      return { iconPath: null };
     }
   });
 

@@ -94,7 +94,8 @@
       "runAsAdminWarning": "Only enable if you understand the consequences",
       "iconPath": "Icon Path",
       "iconPathPlaceholder": "Custom icon path (file/url)",
-      "browse": "Browse"
+      "browse": "Browse",
+      "pickSystemIcon": "System Icon..."
     },
     "editTab": {
       "title": "Edit Tab",

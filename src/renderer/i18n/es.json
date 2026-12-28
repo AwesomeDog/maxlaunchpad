@@ -94,7 +94,8 @@
       "runAsAdminWarning": "Actívalo solo si entiendes las consecuencias",
       "iconPath": "Ruta del icono",
       "iconPathPlaceholder": "Ruta de icono personalizada (archivo/URL)",
-      "browse": "Examinar"
+      "browse": "Examinar",
+      "pickSystemIcon": "Icono del sistema..."
     },
     "editTab": {
       "title": "Editar pestaña",

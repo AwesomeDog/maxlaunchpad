@@ -94,7 +94,8 @@
       "runAsAdminWarning": "影響を理解している場合のみ有効にしてください",
       "iconPath": "アイコンのパス",
       "iconPathPlaceholder": "カスタムアイコンのパス（ファイル/URL）",
-      "browse": "参照"
+      "browse": "参照",
+      "pickSystemIcon": "システムアイコン..."
     },
     "editTab": {
       "title": "タブを編集",
