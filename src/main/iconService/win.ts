@@ -3,6 +3,7 @@ import { app, NativeImage, nativeImage } from 'electron';
 import type { KeyConfig } from '../../shared/types';
 import { isUwpAppId, parseAppUserModelId, parseIconLocation } from '../../shared/utils';
 import { escapePS, runPowerShell } from '../utils/powershell';
+import { getMainWindow } from '../window';
 import { isDirectory } from './common';
 
 export async function extractIcon(keyConfig: KeyConfig): Promise<NativeImage | null> {
@@ -564,16 +565,16 @@ public class IconPicker {
     [DllImport("shell32.dll", EntryPoint = "#62", CharSet = CharSet.Unicode, ExactSpelling = true)]
     static extern int PickIconDlg(IntPtr hwnd, StringBuilder pszIconPath, uint cchIconPath, ref int piIconIndex);
 
-    public static string Pick(string path, int index) {
+    public static string Pick(string path, int index, long hwnd) {
         StringBuilder buffer = new StringBuilder(260);
         buffer.Append(path);
-        if (PickIconDlg(IntPtr.Zero, buffer, (uint)buffer.Capacity, ref index) != 1) return null;
+        if (PickIconDlg(new IntPtr(hwnd), buffer, (uint)buffer.Capacity, ref index) != 1) return null;
         return buffer.ToString() + "," + index;
     }
 }
 "@
 
-[IconPicker]::Pick($initialPath, $initialIndex)
+[IconPicker]::Pick($initialPath, $initialIndex, $ownerHwnd)
 `;
 
 export async function pickSystemIcon(iconPath?: string): Promise<string | null> {
@@ -581,6 +582,7 @@ export async function pickSystemIcon(iconPath?: string): Promise<string | null> 
   const initialPath = expandEnvVars(
     location?.path ?? `${process.env.SystemRoot || 'C:\\Windows'}\\System32\\imageres.dll`,
   );
-  const script = `$initialPath = '${escapePS(initialPath)}'\n$initialIndex = ${location?.index ?? 0}\n${PS_PICK_ICON}`;
+  const ownerHwnd = getMainWindow()?.getNativeWindowHandle().readBigUInt64LE().toString() ?? '0';
+  const script = `$initialPath = '${escapePS(initialPath)}'\n$initialIndex = ${location?.index ?? 0}\n$ownerHwnd = [int64]${ownerHwnd}\n${PS_PICK_ICON}`;
   return runPowerShell(script, { timeout: 300000 });
 }
