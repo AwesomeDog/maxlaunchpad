@@ -39,6 +39,8 @@ function launchAsAdmin(filePath: string, args: string[], cwd?: string): Promise<
 export async function launch(keyConfig: KeyConfig): Promise<void> {
   const args = keyConfig.arguments ? parseArguments(keyConfig.arguments) : [];
   const cwd = keyConfig.workingDirectory || undefined;
+  const launchArgs =
+    args.length === 0 && keyConfig.filePath.toLowerCase().endsWith('.scr') ? ['/S'] : args;
 
   if (keyConfig.runAsAdmin) {
     await launchAsAdmin(keyConfig.filePath, args, cwd);
@@ -47,6 +49,6 @@ export async function launch(keyConfig: KeyConfig): Promise<void> {
     // so passing filePath as a plain argument here is safe even for paths like
     // "C:\\Program Files\\...". We intentionally do not add extra quoting ourselves
     // to avoid double-quoting and keep escaping rules centralized in spawn().
-    await execCommand('cmd', ['/c', 'start', '', keyConfig.filePath, ...args], { cwd });
+    await execCommand('cmd', ['/c', 'start', '', keyConfig.filePath, ...launchArgs], { cwd });
   }
 }
