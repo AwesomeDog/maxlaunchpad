@@ -3,7 +3,7 @@ import { app, BrowserWindow, dialog, Menu } from 'electron';
 import { configureAutoLaunch } from './autoLaunch';
 import { loadSettings } from './configStore';
 import { registerGlobalHotkey, unregisterGlobalHotkeys } from './hotkey';
-import { initIconService } from './iconService';
+import { initIconService, warmIconCache } from './iconService';
 import { registerIpcHandlers } from './ipcHandlers';
 import log from './logger';
 import { IS_MAC } from './platform';
@@ -77,6 +77,7 @@ function initializeApp(): void {
       }
 
       initIconService();
+      setTimeout(() => void warmIconCache(), 30_000);
 
       // Open DevTools in development (disabled by default)
       // if (process.env.NODE_ENV === 'development' || !app.isPackaged) {

@@ -5,6 +5,7 @@ import path from 'path';
 
 import type { KeyConfig } from '../../shared/types';
 import { getCacheKey } from '../../shared/utils';
+import { loadProfile, loadSettings } from '../configStore';
 import log from '../logger';
 import { CACHE_DIR_PATH, ensureDir } from '../paths';
 import { IS_LINUX, IS_MAC, IS_WINDOWS } from '../platform';
@@ -14,6 +15,15 @@ import { extractIcon as extractMac } from './mac';
 import { extractIcon as extractWin } from './win';
 
 export { initIconService };
+
+export async function warmIconCache(): Promise<void> {
+  const { keys } = loadProfile(loadSettings().activeProfilePath);
+
+  for (const key of keys) {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await getIcon(key);
+  }
+}
 
 async function extractIcon(keyConfig: KeyConfig): Promise<NativeImage | null> {
   if (keyConfig.iconPath && isImageFile(keyConfig.iconPath)) {
