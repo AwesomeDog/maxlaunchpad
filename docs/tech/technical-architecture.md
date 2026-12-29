@@ -2250,6 +2250,7 @@ ipcMain.handle('app:getInfo', () => {
 
 - `activeProfilePath` lives only in `settings.yaml` and `state.settings`
 - `lockWindowCenter` lives only in `settings.yaml` and `state.settings`
+- Machine-local runtime state (currently window position) lives only in `local-state.json`, separate from `settings.yaml`
 - `isDragDropMode` is runtime-only, lives in `state.ui`
 - `clipboardKey` is runtime-only internal clipboard, lives in `state.ui` (does NOT use system clipboard)
 

@@ -222,7 +222,9 @@ hideElements:
 | Behavior              | Description                                                                  |
 |-----------------------|------------------------------------------------------------------------------|
 | Auto-hide on blur     | Window hides when losing focus (disabled when "Drag & Drop Mode" is enabled) |
-| Lock Window Center    | When enabled: auto-centers on show, disables window dragging                 |
+| Lock Window Center    | When enabled: auto-centers on show, disables window dragging; when off, position is remembered |
+| Window position       | Restored from `local-state.json` on launch and hotkey when center lock is off |
+| Display changes       | Saved position is revalidated when displays change; off-screen values fall back to centering |
 | Close button          | Minimizes to tray (does not exit)                                            |
 | Workspaces support    | macOS: Window appears on current virtual desktop (Space) when invoked        |
 | Multi-monitor support | Window appears on the monitor where the cursor is located when invoked       |

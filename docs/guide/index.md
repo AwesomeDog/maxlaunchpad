@@ -95,6 +95,7 @@ Download the installer from [Releases](https://github.com/AwesomeDog/maxlaunchpa
 - **Always on top** — Never buried under other windows when summoned
 - **Auto-hide on blur** — Disappears when you click away
 - **Lock window center** — Pin to screen center, no accidental dragging
+- **Remembers window position** — Reopens where you left it when center lock is off
 - **System tray integration** — Lives quietly until needed
 - **Start minimized** — Launch on startup without interruption
 - **Close to tray** — X button minimizes, doesn't quit

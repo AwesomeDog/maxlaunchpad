@@ -1,8 +1,11 @@
 import { app, BrowserWindow, screen } from 'electron';
+import fs from 'fs';
+import path from 'path';
 
 import { APP_NAME } from '../shared/constants';
 import { IPC_CHANNELS } from '../shared/ipcChannels';
 import { loadSettings } from './configStore';
+import { APP_CONFIG_DIR, ensureDir } from './paths';
 
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
@@ -15,6 +18,45 @@ let isDragDropMode = false;
 let lastDisplayId: number | null = null;
 let lastPosition: { x: number; y: number } | null = null;
 
+// Machine-local state, kept separate from user-editable settings.yaml
+const LOCAL_STATE_PATH = path.join(APP_CONFIG_DIR, 'local-state.json');
+type LocalState = { window?: { x: number; y: number } };
+let savedPosition: { x: number; y: number } | null = null;
+
+function loadLocalState(): LocalState {
+  try {
+    const state: unknown = JSON.parse(fs.readFileSync(LOCAL_STATE_PATH, 'utf8'));
+    return typeof state === 'object' && state !== null ? (state as LocalState) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveWindowPosition(win: BrowserWindow): void {
+  try {
+    const [x, y] = win.getPosition();
+    const state = loadLocalState();
+    state.window = { x, y };
+    ensureDir(APP_CONFIG_DIR);
+    fs.writeFileSync(LOCAL_STATE_PATH, JSON.stringify(state));
+    savedPosition = { x, y };
+  } catch {
+    /* ignore write failures */
+  }
+}
+
+function isPositionVisible(pos: { x: number; y: number }, width: number, height: number): boolean {
+  if (!Number.isFinite(pos.x) || !Number.isFinite(pos.y)) return false;
+  const displays = screen.getAllDisplays();
+  return displays.some(
+    ({ workArea }) =>
+      pos.x < workArea.x + workArea.width &&
+      pos.x + width > workArea.x &&
+      pos.y < workArea.y + workArea.height &&
+      pos.y + height > workArea.y,
+  );
+}
+
 export function createMainWindow(): BrowserWindow {
   if (mainWindow && !mainWindow.isDestroyed()) {
     return mainWindow;
@@ -26,10 +68,15 @@ export function createMainWindow(): BrowserWindow {
   // Load saved window size from settings
   const settings = loadSettings();
   const { width, height } = settings.windowSize;
+  savedPosition = settings.lockWindowCenter ? null : (loadLocalState().window ?? null);
+  const position =
+    savedPosition && isPositionVisible(savedPosition, width, height) ? savedPosition : undefined;
 
   mainWindow = new BrowserWindow({
     width,
     height,
+    x: position?.x,
+    y: position?.y,
     resizable: true,
     frame: true,
     alwaysOnTop: true,
@@ -49,6 +96,7 @@ export function createMainWindow(): BrowserWindow {
   void mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
 
   mainWindow.on('blur', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) saveWindowPosition(mainWindow);
     if (!isDragDropMode && mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.hide();
     }
@@ -110,21 +158,29 @@ function initScreenListeners(): void {
   screen.on('display-added', () => {
     lastDisplayId = null;
     lastPosition = null;
+    savedPosition = null;
   });
   screen.on('display-removed', () => {
     lastDisplayId = null;
     lastPosition = null;
+    savedPosition = null;
   });
   screen.on('display-metrics-changed', () => {
     lastDisplayId = null;
     lastPosition = null;
+    savedPosition = null;
   });
 }
 
 export function showMainWindow(): void {
   const win = getMainWindow() ?? createMainWindow();
 
-  placeWindowOnCursorDisplay(win);
+  const [width, height] = win.getSize();
+  if (!isLockWindowCenter && savedPosition && isPositionVisible(savedPosition, width, height)) {
+    win.setPosition(savedPosition.x, savedPosition.y);
+  } else {
+    placeWindowOnCursorDisplay(win);
+  }
 
   // In drag-drop mode, use app.focus to force switch to the window's desktop (macOS only)
   if (isDragDropMode) {
