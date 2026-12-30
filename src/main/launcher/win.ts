@@ -43,7 +43,7 @@ export async function launch(keyConfig: KeyConfig): Promise<void> {
     args.length === 0 && keyConfig.filePath.toLowerCase().endsWith('.scr') ? ['/S'] : args;
 
   if (keyConfig.runAsAdmin) {
-    await launchAsAdmin(keyConfig.filePath, args, cwd);
+    await launchAsAdmin(keyConfig.filePath, launchArgs, cwd);
   } else {
     // On Windows, Node's spawn() automatically quotes arguments that contain spaces,
     // so passing filePath as a plain argument here is safe even for paths like

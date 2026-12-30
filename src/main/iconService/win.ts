@@ -55,7 +55,7 @@ function identifyIconSource(keyConfig: KeyConfig): IconSource {
     return { type: 'none' };
   }
 
-  if (targetPath.toLowerCase().endsWith('.exe')) {
+  if (targetPath.toLowerCase().endsWith('.exe') || targetPath.toLowerCase().endsWith('.scr')) {
     return { type: 'exe-file', path: targetPath };
   }
 

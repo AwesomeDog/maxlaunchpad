@@ -58,7 +58,7 @@ export async function getIcon(keyConfig: KeyConfig): Promise<string | null> {
     return null;
   }
 
-  const cacheSource = `v3:${getCacheKey(keyConfig)}`;
+  const cacheSource = `v4:${getCacheKey(keyConfig)}`;
   const cacheKey = crypto.createHash('md5').update(cacheSource).digest('hex');
   const cachePath = path.join(CACHE_DIR_PATH, `${cacheKey}.png`);
 
