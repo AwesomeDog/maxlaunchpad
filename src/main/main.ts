@@ -8,7 +8,13 @@ import { registerIpcHandlers } from './ipcHandlers';
 import log from './logger';
 import { IS_MAC } from './platform';
 import { createTray, destroyTray } from './tray';
-import { createMainWindow, getMainWindow, setLockWindowCenter, showMainWindow } from './window';
+import {
+  createMainWindow,
+  getMainWindow,
+  setAutoHideOnBlur,
+  setLockWindowCenter,
+  showMainWindow,
+} from './window';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 if (require('electron-squirrel-startup')) {
@@ -67,6 +73,8 @@ function initializeApp(): void {
       createTray();
 
       const win = createMainWindow();
+
+      setAutoHideOnBlur(settings.autoHideOnBlur);
 
       if (settings.lockWindowCenter) {
         setLockWindowCenter(true);

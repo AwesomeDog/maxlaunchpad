@@ -11,6 +11,8 @@
     "view": "View",
     "dragDropMode": "Drag & Drop Mode",
     "dragDropModeTooltip": "When enabled, the window stays visible and movable in this session",
+    "autoHideOnBlur": "Auto Hide on Blur",
+    "autoHideOnBlurTooltip": "When enabled, the window hides when it loses focus (overridden by Drag & Drop Mode)",
     "centerWindow": "Lock Window Center",
     "centerWindowTooltip": "When enabled, window centers and can't be dragged",
     "hideElements": "Hide Elements",

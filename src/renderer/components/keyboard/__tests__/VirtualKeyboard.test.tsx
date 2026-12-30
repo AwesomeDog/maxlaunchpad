@@ -18,6 +18,7 @@ const settings: AppSettings = {
   hotkey: { modifiers: ['Alt'], key: '`' },
   activeTabOnShow: 'lastUsed',
   lockWindowCenter: false,
+  autoHideOnBlur: true,
   launchOnStartup: false,
   startInTray: false,
   theme: 'system',

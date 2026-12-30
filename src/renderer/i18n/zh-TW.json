@@ -11,6 +11,8 @@
     "view": "檢視",
     "dragDropMode": "拖放模式",
     "dragDropModeTooltip": "啟用後，視窗會在此工作階段中保持顯示且可移動",
+    "autoHideOnBlur": "失去焦點時自動隱藏",
+    "autoHideOnBlurTooltip": "啟用後，視窗失去焦點時自動隱藏（拖放模式下暫時失效）",
     "centerWindow": "鎖定視窗置中",
     "centerWindowTooltip": "啟用後，視窗會置中且無法拖曳",
     "hideElements": "隱藏元素",

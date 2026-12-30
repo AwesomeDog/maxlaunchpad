@@ -93,7 +93,7 @@ Download the installer from [Releases](https://github.com/AwesomeDog/maxlaunchpa
 
 - **Resizable window** — Drag window edges to resize; size persists across sessions
 - **Always on top** — Never buried under other windows when summoned
-- **Auto-hide on blur** — Disappears when you click away
+- **Auto-hide on blur** — Disappears when you click away; turn off `View > Auto Hide on Blur` to keep it in place
 - **Lock window center** — Pin to screen center, no accidental dragging
 - **Remembers window position** — Reopens where you left it when center lock is off
 - **System tray integration** — Lives quietly until needed

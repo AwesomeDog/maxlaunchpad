@@ -59,6 +59,7 @@ export interface AppSettings {
   activeTabOnShow: 'lastUsed' | string; // 'lastUsed' or tab ID '1'-'0'
   activeProfilePath: string; // Absolute path to active keyboard profile
   lockWindowCenter: boolean;
+  autoHideOnBlur: boolean;
   launchOnStartup: boolean;
   startInTray: boolean;
   theme: 'light' | 'dark' | 'system';

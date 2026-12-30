@@ -11,6 +11,8 @@
     "view": "Ansicht",
     "dragDropMode": "Drag & Drop-Modus",
     "dragDropModeTooltip": "Wenn aktiviert, bleibt das Fenster in dieser Sitzung sichtbar und verschiebbar",
+    "autoHideOnBlur": "Bei Fokusverlust automatisch ausblenden",
+    "autoHideOnBlurTooltip": "Wenn aktiviert, wird das Fenster bei Fokusverlust ausgeblendet (im Drag & Drop-Modus deaktiviert)",
     "centerWindow": "Fenster in der Mitte fixieren",
     "centerWindowTooltip": "Wenn aktiviert, wird das Fenster zentriert und kann nicht verschoben werden",
     "hideElements": "Elemente ausblenden",

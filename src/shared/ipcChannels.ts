@@ -2,7 +2,7 @@
 export const IPC_CHANNELS = {
   // Config operations
   CONFIG_LOAD: 'config:load',
-  CONFIG_SAVE_SETTINGS: 'config:saveSettings', // Also handles lockWindowCenter changes
+  CONFIG_SAVE_SETTINGS: 'config:saveSettings', // Also handles lockWindowCenter and autoHideOnBlur changes
   CONFIG_SAVE_PROFILE: 'config:saveProfile',
   CONFIG_OPEN_PROFILE_DIALOG: 'config:openProfileDialog',
   CONFIG_SAVE_AS_DIALOG: 'config:saveAsDialog',

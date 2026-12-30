@@ -182,6 +182,7 @@ export interface AppSettings {
     activeTabOnShow: 'lastUsed' | string;  // 'lastUsed' or tab ID '1'-'0'
     activeProfilePath: string;             // Absolute path to active keyboard profile
     lockWindowCenter: boolean;
+    autoHideOnBlur: boolean;
     launchOnStartup: boolean;
     startInTray: boolean;
     theme: 'light' | 'dark' | 'system';
@@ -334,6 +335,7 @@ export function loadSettings(): AppSettings {
         activeTabOnShow: 'lastUsed',
         activeProfilePath: DEFAULT_PROFILE_PATH,
         lockWindowCenter: true,
+        autoHideOnBlur: true,
         launchOnStartup: true,
         startInTray: false,
         theme: 'system',
@@ -524,9 +526,9 @@ export function createMainWindow(): BrowserWindow {
 
     mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
 
-    // Auto-hide on blur (unless drag-drop mode is enabled)
+    // Auto-hide on blur (when enabled, unless drag-drop mode is enabled)
     mainWindow.on('blur', () => {
-        if (!isDragDropMode && mainWindow) {
+        if (isAutoHideOnBlur && !isDragDropMode && mainWindow) {
             mainWindow.hide();
         }
     });

@@ -11,6 +11,8 @@
     "view": "视图",
     "dragDropMode": "拖放模式",
     "dragDropModeTooltip": "启用后，窗口在当前会话中保持可见且可移动",
+    "autoHideOnBlur": "失焦自动隐藏",
+    "autoHideOnBlurTooltip": "启用后，窗口失去焦点时自动隐藏（拖放模式下临时失效）",
     "centerWindow": "锁定窗口居中",
     "centerWindowTooltip": "启用后，窗口居中且不可拖动",
     "hideElements": "隐藏元素",

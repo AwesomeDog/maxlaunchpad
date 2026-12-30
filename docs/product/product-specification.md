@@ -164,6 +164,7 @@ interface AppSettings {
     activeTabOnShow: 'lastUsed' | string;  // 'lastUsed' or tab ID '1'-'0'
     activeProfilePath: string;             // Absolute path to active keyboard profile file
     lockWindowCenter: boolean;             // Default: true
+    autoHideOnBlur: boolean;               // "Auto Hide on Blur", default: true
     launchOnStartup: boolean;              // "Launch on Startup", default: true
     startInTray: boolean;                  // "Start in Tray (Minimized)", default: false
     theme: 'light' | 'dark' | 'system';    // "Theme", default: 'system'
@@ -182,6 +183,7 @@ hotkey:
   key: '`'
 activeTabOnShow: lastUsed
 lockWindowCenter: true
+autoHideOnBlur: true
 launchOnStartup: true
 startInTray: true
 theme: system
@@ -221,7 +223,7 @@ hideElements:
 
 | Behavior              | Description                                                                  |
 |-----------------------|------------------------------------------------------------------------------|
-| Auto-hide on blur     | Window hides when losing focus (disabled when "Drag & Drop Mode" is enabled) |
+| Auto-hide on blur     | When "Auto Hide on Blur" is enabled, window hides on focus loss; Drag & Drop Mode overrides it |
 | Lock Window Center    | When enabled: auto-centers on show, disables window dragging; when off, position is remembered |
 | Window position       | Restored from `local-state.json` on launch and hotkey when center lock is off |
 | Display changes       | Saved position is revalidated when displays change; off-screen values fall back to centering |
@@ -271,6 +273,7 @@ The menu bar implements **Sticky Menu** behavior.
 | Item               | Action                                                                           |
 |--------------------|----------------------------------------------------------------------------------|
 | Drag & Drop Mode   | See section 14, "Drag & Drop Configuration"                                      |
+| Auto Hide on Blur  | Toggle: when enabled, window hides on focus loss. Persisted in `settings.yaml`. |
 | Lock Window Center | Toggle: when enabled, window centers and can't be dragged. Show this as tooltip. |
 | Hide Elements      | Submenu to hide UI elements (see below)                                          |
 
@@ -481,7 +484,7 @@ view.
 Menu: `View > Drag & Drop Mode`
 
 - When enabled:
-    - Window doesn't auto-hide on blur
+    - "Auto Hide on Blur" is temporarily overridden; window stays visible
     - Window is no longer always-on-top (allows dragging files from windows behind)
     - Window becomes movable (overrides Lock Window Center if enabled)
 - **Runtime-only state**: Not persisted to settings; resets to disabled on app restart

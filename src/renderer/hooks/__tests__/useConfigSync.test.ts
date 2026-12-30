@@ -57,6 +57,7 @@ const mockSettings: AppSettings = {
   hotkey: { modifiers: ['Command', 'Shift'], key: 'Space' },
   activeTabOnShow: 'lastUsed',
   lockWindowCenter: false,
+  autoHideOnBlur: true,
   launchOnStartup: false,
   startInTray: false,
   theme: 'system',

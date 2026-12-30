@@ -13,6 +13,7 @@ declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 let mainWindow: BrowserWindow | null = null;
 let isLockWindowCenter = false;
 let isDragDropMode = false;
+let isAutoHideOnBlur = true;
 
 // Cache for screen position calculation optimization
 let lastDisplayId: number | null = null;
@@ -97,7 +98,7 @@ export function createMainWindow(): BrowserWindow {
 
   mainWindow.on('blur', () => {
     if (mainWindow && !mainWindow.isDestroyed()) saveWindowPosition(mainWindow);
-    if (!isDragDropMode && mainWindow && !mainWindow.isDestroyed()) {
+    if (isAutoHideOnBlur && !isDragDropMode && mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.hide();
     }
   });
@@ -199,6 +200,10 @@ export function hideMainWindow(): void {
   if (win) {
     win.hide();
   }
+}
+
+export function setAutoHideOnBlur(enabled: boolean): void {
+  isAutoHideOnBlur = enabled;
 }
 
 export function setLockWindowCenter(enabled: boolean): void {

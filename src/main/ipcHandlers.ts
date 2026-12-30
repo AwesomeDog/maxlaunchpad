@@ -21,7 +21,13 @@ import { launchProgram } from './launcher';
 import log from './logger';
 import { APP_CONFIG_DIR } from './paths';
 import { IS_WINDOWS } from './platform';
-import { getMainWindow, hideMainWindow, setDragDropMode, setLockWindowCenter } from './window';
+import {
+  getMainWindow,
+  hideMainWindow,
+  setAutoHideOnBlur,
+  setDragDropMode,
+  setLockWindowCenter,
+} from './window';
 
 function resolveSpecialPath(targetPath: string): string {
   // Handle app-specific special paths
@@ -87,6 +93,10 @@ export function registerIpcHandlers(): void {
 
       if (oldSettings.lockWindowCenter !== validatedSettings.lockWindowCenter) {
         setLockWindowCenter(validatedSettings.lockWindowCenter);
+      }
+
+      if (oldSettings.autoHideOnBlur !== validatedSettings.autoHideOnBlur) {
+        setAutoHideOnBlur(validatedSettings.autoHideOnBlur);
       }
 
       return { success: true };

@@ -68,6 +68,7 @@ export const AppSettingsSchema = z
     activeTabOnShow: z.string(),
     activeProfilePath: z.string(),
     lockWindowCenter: z.boolean(),
+    autoHideOnBlur: z.boolean(),
     launchOnStartup: z.boolean(),
     startInTray: z.boolean(),
     theme: z.enum(['light', 'dark', 'system']),

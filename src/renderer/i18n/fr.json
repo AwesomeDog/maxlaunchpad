@@ -11,6 +11,8 @@
     "view": "Affichage",
     "dragDropMode": "Mode glisser-déposer",
     "dragDropModeTooltip": "Si activé, la fenêtre reste visible et déplaçable pendant cette session",
+    "autoHideOnBlur": "Masquer à la perte de focus",
+    "autoHideOnBlurTooltip": "Si activé, la fenêtre se masque à la perte de focus (désactivé en mode glisser-déposer)",
     "centerWindow": "Verrouiller la fenêtre au centre",
     "centerWindowTooltip": "Si activé, la fenêtre est centrée et ne peut pas être déplacée",
     "hideElements": "Masquer des éléments",

@@ -11,6 +11,8 @@
     "view": "Ver",
     "dragDropMode": "Modo arrastrar y soltar",
     "dragDropModeTooltip": "Si se activa, la ventana permanece visible y se puede mover en esta sesión",
+    "autoHideOnBlur": "Ocultar al perder el foco",
+    "autoHideOnBlurTooltip": "Si se activa, la ventana se oculta al perder el foco (el modo arrastrar y soltar lo desactiva)",
     "centerWindow": "Bloquear la ventana en el centro",
     "centerWindowTooltip": "Si se activa, la ventana se centra y no se puede arrastrar",
     "hideElements": "Ocultar elementos",

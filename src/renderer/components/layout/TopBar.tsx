@@ -168,6 +168,15 @@ export function TopBar(): ReactElement {
     void window.electronAPI.setDragDropMode(newValue);
   };
 
+  const handleToggleAutoHideOnBlur = () => {
+    closeMenu();
+    const newValue = !state.settings?.autoHideOnBlur;
+    dispatch({
+      type: 'UPDATE_SETTINGS',
+      settings: { autoHideOnBlur: newValue },
+    });
+  };
+
   const handleToggleLockCenter = () => {
     closeMenu();
     const newValue = !state.settings?.lockWindowCenter;
@@ -306,6 +315,14 @@ export function TopBar(): ReactElement {
             >
               <span className="menu-check">{state.ui.isDragDropMode ? '✓' : ''}</span>
               {t('menu.dragDropMode')}
+            </div>
+            <div
+              className="dropdown-item"
+              onClick={handleToggleAutoHideOnBlur}
+              title={t('menu.autoHideOnBlurTooltip')}
+            >
+              <span className="menu-check">{state.settings?.autoHideOnBlur ? '✓' : ''}</span>
+              {t('menu.autoHideOnBlur')}
             </div>
             <div
               className="dropdown-item"

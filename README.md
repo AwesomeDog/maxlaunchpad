@@ -237,6 +237,7 @@ hotkey:
   key: '`'
 activeTabOnShow: lastUsed
 lockWindowCenter: true
+autoHideOnBlur: true
 launchOnStartup: true
 startInTray: true
 theme: system          # light | dark | system

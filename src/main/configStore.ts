@@ -78,6 +78,7 @@ export function loadSettings(): AppSettings {
     activeTabOnShow: 'lastUsed',
     activeProfilePath: DEFAULT_PROFILE_PATH,
     lockWindowCenter: true,
+    autoHideOnBlur: true,
     launchOnStartup: true,
     startInTray: false,
     theme: 'system',

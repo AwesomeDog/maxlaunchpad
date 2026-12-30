@@ -11,6 +11,8 @@
     "view": "보기",
     "dragDropMode": "드래그 앤 드롭 모드",
     "dragDropModeTooltip": "사용하면 이번 세션에서 창이 계속 보이고 이동할 수 있습니다",
+    "autoHideOnBlur": "포커스를 잃으면 자동 숨기기",
+    "autoHideOnBlurTooltip": "사용하면 포커스를 잃을 때 창이 숨겨집니다(드래그 앤 드롭 모드에서는 적용되지 않음)",
     "centerWindow": "창을 가운데 고정",
     "centerWindowTooltip": "사용하면 창이 가운데 놓이고 드래그할 수 없습니다",
     "hideElements": "요소 숨기기",

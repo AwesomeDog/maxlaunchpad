@@ -1,5 +1,9 @@
 # Window, Menus & Tray
 
+## Why does the window disappear when I click on another app?
+
+That's "Auto Hide on Blur": the window hides to the tray when it loses focus, and the tray icon or `Alt` + `` ` `` brings it back. To keep the window in place, turn off **View > Auto Hide on Blur**. The setting is saved to `settings.yaml` and survives a reboot. **View > Drag & Drop Mode** overrides it for the current session.
+
 ## Can I resize the window?
 
 Yes, the window is resizable. Drag any edge or corner to adjust the size. Your preferred size is automatically saved to `settings.yaml` and restored on next launch.

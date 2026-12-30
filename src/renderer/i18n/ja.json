@@ -11,6 +11,8 @@
     "view": "表示",
     "dragDropMode": "ドラッグ＆ドロップモード",
     "dragDropModeTooltip": "有効にすると、このセッション中はウィンドウが表示されたまま移動できます",
+    "autoHideOnBlur": "フォーカス喪失時に自動で隠す",
+    "autoHideOnBlurTooltip": "有効にすると、フォーカスを失ったときにウィンドウを隠します（ドラッグ＆ドロップモード中は無効）",
     "centerWindow": "ウィンドウを中央に固定",
     "centerWindowTooltip": "有効にすると、ウィンドウは中央に固定されドラッグできなくなります",
     "hideElements": "要素を隠す",
