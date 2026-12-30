@@ -430,6 +430,18 @@ body,
   border-left-style: none;
 }
 
+/* Search: drop the box on non-matching tabs, keep only the panel's top line */
+.num-key-btn.hidden {
+  visibility: visible;
+  pointer-events: none;
+  background: transparent;
+  border-color: transparent transparent var(--text-color);
+}
+
+.num-key-btn.hidden > * { visibility: hidden; }
+.num-key-btn.hidden + .num-key-btn:not(.hidden) { border-left: 1px solid var(--text-color); }
+.num-key-btn.hidden.selected { border-bottom: 1px solid var(--text-color); }
+
 /* ============================================
    8. Modal
    ============================================ */
