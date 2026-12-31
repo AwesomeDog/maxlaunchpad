@@ -435,7 +435,7 @@ that only dismisses the dialog and does not gate whether changes are stored.
 
 - Function keys `F1`–`F10`: Launch global shortcuts
 - Letter/symbol keys: Launch current tab shortcuts (case-insensitive)
-- Window auto-hides after successful launch (disabled in Drag & Drop Mode)
+- Window auto-hides after successful launch when "Auto Hide on Blur" is on (disabled in Drag & Drop Mode)
 
 ### 12.3 Quick Operations
 

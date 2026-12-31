@@ -98,7 +98,7 @@ use MaxLaunchpad for the 20–50 programs you open every day.
   - macOS: `.app` bundles, Unix executables, `.sh`, `.command`
   - Ubuntu/Linux: ELF binaries, `.desktop` entries, `.sh`, `.py`, `.rb`
   - All platforms: `http/https` URLs open in your default browser
-- **Auto-hide after launch** — window disappears the moment the app starts.
+- **Auto-hide after launch** — window disappears the moment the app starts (when `View > Auto Hide on Blur` is on).
 
 ### Configuration
 - **Drag & drop setup** — drag an executable, shortcut or `.app` from your file manager onto a key. Windows `.lnk` files are parsed for target, arguments and working directory automatically.

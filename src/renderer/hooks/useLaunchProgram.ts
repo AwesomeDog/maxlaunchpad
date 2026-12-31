@@ -6,7 +6,7 @@ import { isWindowsUwpApp } from '../../shared/utils';
 import { useAppState } from '../state/store';
 
 interface UseLaunchProgramOptions {
-  /** If true, hide the window after successful launch (unless in drag-drop mode) */
+  /** If true, hide the window after successful launch (when Auto Hide on Blur is on, unless in drag-drop mode) */
   hideWindowOnSuccess?: boolean;
 }
 
@@ -18,6 +18,7 @@ export function useLaunchProgram(options?: UseLaunchProgramOptions) {
   const { t } = useTranslation();
   const { hideWindowOnSuccess = false } = options ?? {};
   const isDragDropMode = useAppState().ui.isDragDropMode;
+  const autoHideOnBlur = useAppState().settings?.autoHideOnBlur ?? true;
 
   return useCallback(
     async (keyConfig: KeyConfig) => {
@@ -32,8 +33,8 @@ export function useLaunchProgram(options?: UseLaunchProgramOptions) {
 
       try {
         await window.electronAPI.launchProgram(keyConfig);
-        // Don't hide window in drag-drop mode
-        if (hideWindowOnSuccess && !isDragDropMode) {
+        // Keep window visible when Auto Hide on Blur is off or in drag-drop mode
+        if (hideWindowOnSuccess && autoHideOnBlur && !isDragDropMode) {
           void window.electronAPI.hideWindow();
         }
       } catch (error) {
@@ -47,6 +48,6 @@ export function useLaunchProgram(options?: UseLaunchProgramOptions) {
         void window.electronAPI.showErrorDialog(title, content);
       }
     },
-    [hideWindowOnSuccess, isDragDropMode, t],
+    [hideWindowOnSuccess, isDragDropMode, autoHideOnBlur, t],
   );
 }

@@ -43,7 +43,7 @@ Download the installer from [Releases](https://github.com/AwesomeDog/maxlaunchpa
 
 1. Press `Alt` + `` ` `` to open MaxLaunchpad (`Option` + `` ` `` on macOS)
 2. Press any configured key to launch the app
-3. The window auto-hides after launch
+3. The window auto-hides after launch (turn off `View > Auto Hide on Blur` to keep it in place)
 
 ### How to Configure
 
