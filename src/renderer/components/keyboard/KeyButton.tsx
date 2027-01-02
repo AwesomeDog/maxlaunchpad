@@ -131,7 +131,7 @@ export function KeyButton({
     if (files.length === 0) return;
 
     const file = files[0];
-    const droppedPath = file.path;
+    const droppedPath = window.electronAPI.getPathForFile(file);
 
     if (!droppedPath) return;
 

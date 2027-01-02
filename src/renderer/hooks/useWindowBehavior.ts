@@ -24,6 +24,8 @@ export function useWindowBehavior() {
   // Handle activeTabOnShow when window is shown
   useEffect(() => {
     return window.electronAPI.onWindowShown(() => {
+      // Electron restores the previously focused element on show; blur it so letter keys launch programs
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       const settings = settingsRef.current;
       if (settings) {
         const activeTabOnShow = settings.activeTabOnShow;

@@ -70,6 +70,7 @@ const config: ForgeConfig = {
             name: 'main_window',
             preload: {
               js: './src/preload/index.ts',
+              config: { ...rendererConfig, devServer: false } as typeof rendererConfig,
             },
           },
         ],

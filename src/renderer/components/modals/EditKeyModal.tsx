@@ -247,7 +247,7 @@ export function EditKeyModal({ keyConfig }: EditKeyModalProps) {
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file) {
-                setIconPath(file.path);
+                setIconPath(window.electronAPI.getPathForFile(file));
               }
               e.target.value = '';
             }}

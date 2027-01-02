@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer } from 'electron';
+import { contextBridge, ipcRenderer, webUtils } from 'electron';
 
 import { IPC_CHANNELS } from '../shared/ipcChannels';
 import type { AppSettings, InstalledApp, KeyboardProfile, KeyConfig } from '../shared/types';
@@ -27,6 +27,9 @@ const api = {
 
   // Launcher
   launchProgram: (key: KeyConfig) => ipcRenderer.invoke(IPC_CHANNELS.LAUNCHER_RUN, key),
+
+  // File paths (webUtils replaces the removed File.path)
+  getPathForFile: (file: File) => webUtils.getPathForFile(file),
 
   // Icons
   getIcon: (keyConfig: KeyConfig) =>
